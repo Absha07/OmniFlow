@@ -1,0 +1,23 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: omniflow-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - omniflow_mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: omniflow
+
+  redis:
+    image: redis:7-alpine
+    container_name: omniflow-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - omniflow_redis_data:/data
+    command: redis-server --appendonly yes
+
+volumes:
+  omniflow_mongo_data:
+  omniflow_redis_data:
